@@ -106,3 +106,5 @@ Flakiness is random, so each run gives slightly different numbers.
 - Order-dependent flakiness is not reproduced when a test is re-run alone.
 - On a 60-test suite, time saved is small because pytest start-up dominates;
   the benefit grows with suite size.
+
+Demo: documentation change.
