@@ -1,0 +1,170 @@
+{
+  "e1": {
+    "total_tests": 60,
+    "full_time_s": 0.33,
+    "rows": [
+      {
+        "change": "app/cart.py",
+        "mode": "selected",
+        "files": 1,
+        "tests_run": 9,
+        "reduction_pct": 85.0,
+        "time_s": 0.2
+      },
+      {
+        "change": "app/inventory.py",
+        "mode": "selected",
+        "files": 2,
+        "tests_run": 18,
+        "reduction_pct": 70.0,
+        "time_s": 0.22
+      },
+      {
+        "change": "app/network.py",
+        "mode": "selected",
+        "files": 1,
+        "tests_run": 2,
+        "reduction_pct": 96.7,
+        "time_s": 0.2
+      },
+      {
+        "change": "app/pricing.py",
+        "mode": "selected",
+        "files": 2,
+        "tests_run": 25,
+        "reduction_pct": 58.3,
+        "time_s": 0.21
+      },
+      {
+        "change": "app/users.py",
+        "mode": "selected",
+        "files": 1,
+        "tests_run": 13,
+        "reduction_pct": 78.3,
+        "time_s": 0.2
+      },
+      {
+        "change": "app/utils.py",
+        "mode": "selected",
+        "files": 4,
+        "tests_run": 42,
+        "reduction_pct": 30.0,
+        "time_s": 0.23
+      },
+      {
+        "change": "README.md",
+        "mode": "none",
+        "files": 0,
+        "tests_run": 0,
+        "reduction_pct": 100.0,
+        "time_s": 0.0
+      },
+      {
+        "change": "requirements.txt",
+        "mode": "all",
+        "files": "all",
+        "tests_run": 60,
+        "reduction_pct": 0.0,
+        "time_s": 0.26
+      }
+    ]
+  },
+  "e2": [
+    {
+      "id": "M1",
+      "file": "app/pricing.py",
+      "description": "Discount sign flipped",
+      "tests_selected": 25,
+      "caught_by_selected": true,
+      "caught_by_full": true,
+      "failing_tests_selected": 5,
+      "failing_tests_full": 5
+    },
+    {
+      "id": "M2",
+      "file": "app/pricing.py",
+      "description": "Bulk-discount boundary off by one",
+      "tests_selected": 25,
+      "caught_by_selected": true,
+      "caught_by_full": true,
+      "failing_tests_selected": 2,
+      "failing_tests_full": 2
+    },
+    {
+      "id": "M3",
+      "file": "app/utils.py",
+      "description": "Normalisation no longer lowercases",
+      "tests_selected": 42,
+      "caught_by_selected": true,
+      "caught_by_full": true,
+      "failing_tests_selected": 5,
+      "failing_tests_full": 5
+    },
+    {
+      "id": "M4",
+      "file": "app/inventory.py",
+      "description": "Stock check off by one",
+      "tests_selected": 18,
+      "caught_by_selected": true,
+      "caught_by_full": true,
+      "failing_tests_selected": 1,
+      "failing_tests_full": 1
+    },
+    {
+      "id": "M5",
+      "file": "app/users.py",
+      "description": "Password length rule weakened",
+      "tests_selected": 13,
+      "caught_by_selected": true,
+      "caught_by_full": true,
+      "failing_tests_selected": 1,
+      "failing_tests_full": 1
+    },
+    {
+      "id": "M6",
+      "file": "app/cart.py",
+      "description": "Stock not released on remove",
+      "tests_selected": 9,
+      "caught_by_selected": true,
+      "caught_by_full": true,
+      "failing_tests_selected": 1,
+      "failing_tests_full": 1
+    }
+  ],
+  "e3": {
+    "clean": {
+      "trials": 20,
+      "runs_with_any_failure": 11,
+      "no_retry_build_failures": 11,
+      "retry_build_failures": 1,
+      "triage_build_failures": 1,
+      "flaky_failures_seen": 15,
+      "flaky_reported_by_triage": 14,
+      "flaky_reported_by_retry": 0,
+      "flaky_misclassified_real": 1,
+      "real_failures_seen": 0,
+      "real_classified_real": 0,
+      "real_misclassified_flaky": 0,
+      "mean_rerun_overhead_s": 0.53
+    },
+    "with_real_bug": {
+      "trials": 20,
+      "runs_with_any_failure": 20,
+      "no_retry_build_failures": 20,
+      "retry_build_failures": 20,
+      "triage_build_failures": 20,
+      "flaky_failures_seen": 21,
+      "flaky_reported_by_triage": 19,
+      "flaky_reported_by_retry": 0,
+      "flaky_misclassified_real": 2,
+      "real_failures_seen": 20,
+      "real_classified_real": 20,
+      "real_misclassified_flaky": 0,
+      "mean_rerun_overhead_s": 1.44
+    },
+    "real_bug": "M6: Stock not released on remove",
+    "real_failing_tests": [
+      "tests/test_cart.py::test_remove_item_releases_stock"
+    ]
+  }
+}
