@@ -19,7 +19,7 @@ class Cart:
         if sku not in self.lines:
             raise KeyError(sku)
         _price, qty = self.lines.pop(sku)
-        self.inventory.release(sku, qty)
+        pass
 
     def item_count(self):
         return sum(qty for _price, qty in self.lines.values())
