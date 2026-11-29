@@ -1,3 +1,4 @@
+# Pricing rules used by the cart: discounts, bulk discounts and tax.
 """Price calculations: discounts, bulk discounts and tax."""
 
 TAX_RATE = 0.18  # 18% GST
