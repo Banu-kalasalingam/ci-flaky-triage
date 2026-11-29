@@ -1,0 +1,81 @@
+name: CI - test selection and flaky triage
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "30 20 * * *"   # nightly full run at 02:00 IST (safety net for selection)
+  workflow_dispatch:
+    inputs:
+      full_run:
+        description: "Run the full test suite instead of selected tests"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out code (full history, needed for git diff)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Restore flaky-test history from earlier runs
+        uses: actions/cache/restore@v4
+        with:
+          path: ci-results/flaky_history.json
+          key: flaky-history-${{ github.run_id }}
+          restore-keys: flaky-history-
+
+      - name: Select tests affected by this change
+        id: select
+        env:
+          EVENT: ${{ github.event_name }}
+          FULL_RUN: ${{ inputs.full_run }}
+          BASE_REF: ${{ github.base_ref }}
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          if [[ "$EVENT" == "schedule" || "$FULL_RUN" == "true" ]]; then
+            python ci/select_tests.py --all
+          elif [[ "$EVENT" == "pull_request" ]]; then
+            python ci/select_tests.py --base "origin/$BASE_REF"
+          else
+            python ci/select_tests.py --base "$BEFORE_SHA"
+          fi
+
+      - name: Run tests with flaky-failure triage
+        if: steps.select.outputs.mode != 'none'
+        run: python ci/flaky_triage.py --selection ci-results/selection.json --reruns 3
+
+      - name: Report skipped run
+        if: steps.select.outputs.mode == 'none'
+        run: echo "No code affecting tests changed - test run skipped." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Save flaky-test history
+        if: always() && steps.select.outputs.mode != 'none'
+        uses: actions/cache/save@v4
+        with:
+          path: ci-results/flaky_history.json
+          key: flaky-history-${{ github.run_id }}
+
+      - name: Upload CI results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-results
+          path: ci-results/
